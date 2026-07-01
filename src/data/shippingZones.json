@@ -1,0 +1,55 @@
+[
+  {
+    "province": "Ciudad Autónoma de Buenos Aires",
+    "codePrefix": "C",
+    "cities": [
+      { "name": "CABA", "postalCode": "C1000", "baseSurcharge": 100 }
+    ]
+  },
+  {
+    "province": "Buenos Aires",
+    "codePrefix": "B",
+    "cities": [
+      { "name": "La Plata", "postalCode": "B1900", "baseSurcharge": 250 },
+      { "name": "Mar del Plata", "postalCode": "B7600", "baseSurcharge": 300 },
+      { "name": "Bahía Blanca", "postalCode": "B8000", "baseSurcharge": 350 }
+    ]
+  },
+  {
+    "province": "Córdoba",
+    "codePrefix": "X",
+    "cities": [
+      { "name": "Córdoba Capital", "postalCode": "X5000", "baseSurcharge": 400 },
+      { "name": "Villa Carlos Paz", "postalCode": "X5152", "baseSurcharge": 450 }
+    ]
+  },
+  {
+    "province": "Santa Fe",
+    "codePrefix": "S",
+    "cities": [
+      { "name": "Rosario", "postalCode": "S2000", "baseSurcharge": 400 },
+      { "name": "Santa Fe Capital", "postalCode": "S3000", "baseSurcharge": 450 }
+    ]
+  },
+  {
+    "province": "Mendoza",
+    "codePrefix": "M",
+    "cities": [
+      { "name": "Mendoza Capital", "postalCode": "M5500", "baseSurcharge": 550 }
+    ]
+  },
+  {
+    "province": "Tucumán",
+    "codePrefix": "T",
+    "cities": [
+      { "name": "San Miguel de Tucumán", "postalCode": "T4000", "baseSurcharge": 550 }
+    ]
+  },
+  {
+    "province": "Resto del País",
+    "codePrefix": "Z",
+    "cities": [
+      { "name": "General", "postalCode": "Z0000", "baseSurcharge": 700 }
+    ]
+  }
+]

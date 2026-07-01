@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Correo Argentino Tracking Frontend</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #0056b3;
+            text-align: center;
+        }
+        .input-group {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        input[type="text"] {
+            flex-grow: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px 0 0 4px;
+            font-size: 16px;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.2s ease;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        pre {
+            background-color: #e9e9e9;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .error {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Rastreador de Envíos Correo Argentino (No Oficial)</h1>
+        <div class="input-group">
+            <input type="text" id="trackingCode" placeholder="Ingresa el código de seguimiento (ej: CP123456789AR)">
+            <button id="trackButton">Rastrear Envío</button>
+        </div>
+        <h2>Resultados:</h2>
+        <pre id="results">Esperando código de seguimiento...</pre>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const trackingCodeInput = document.getElementById('trackingCode');
+            const trackButton = document.getElementById('trackButton');
+            const resultsPre = document.getElementById('results');
+
+            trackButton.addEventListener('click', async () => {
+                const codigo = trackingCodeInput.value.trim();
+                if (!codigo) {
+                    resultsPre.className = 'error';
+                    resultsPre.textContent = 'Por favor, ingresa un código de seguimiento.';
+                    return;
+                }
+
+                resultsPre.className = '';
+                resultsPre.textContent = 'Cargando...';
+
+                try {
+                    // Asume que la API está corriendo en http://localhost:3000
+                    const response = await fetch(`http://localhost:3000/api/tracking/${codigo}`);
+                    const data = await response.json();
+
+                    if (!response.ok) {
+                        resultsPre.className = 'error';
+                        resultsPre.textContent = `Error ${response.status}: ${data.message || 'Error desconocido'}`;
+                    } else {
+                        resultsPre.className = '';
+                        resultsPre.textContent = JSON.stringify(data, null, 2);
+                    }
+                } catch (error) {
+                    resultsPre.className = 'error';
+                    resultsPre.textContent = `Error de conexión: ${error.message}. Asegúrate de que la API esté corriendo en http://localhost:3000.`;
+                    console.error('Error fetching tracking data:', error);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

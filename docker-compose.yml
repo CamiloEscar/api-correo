@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    container_name: correo-api
+    ports:
+      - "3000:3000"
+    depends_on:
+      - redis
+    env_file:
+      - .env
+    environment:
+      # Aseguramos que la API se conecte al servicio de Redis de Docker Compose
+      - REDIS_URL=redis://redis:6379
+    networks:
+      - correo-net
+
+  redis:
+    image: "redis:alpine"
+    container_name: redis-cache
+    volumes:
+      - redis-data:/data
+    networks:
+      - correo-net
+
+networks:
+  correo-net:
+    driver: bridge
+
+volumes:
+  redis-data:
